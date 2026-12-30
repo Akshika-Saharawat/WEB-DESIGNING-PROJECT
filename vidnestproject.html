@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidNest - Practice Clone</title>
+  <style>
+    /* Reset (box model) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #111; background-color: #fff; }
+
+    /* Top bar (ID selector + Flexbox) */
+    #topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 20px;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      background-color: #fff;
+      z-index: 1;
+    }
+    .logo { font-size: 20px; font-weight: bold; }
+    .logo span { color: #6c3df4; }
+    .search { display: flex; flex: 1; max-width: 500px; }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 16px;
+      border: 1px solid #ccc;
+      border-radius: 20px 0 0 20px;
+    }
+    .search button {
+      padding: 8px 16px;
+      border: 1px solid #ccc;
+      border-left: none;
+      border-radius: 0 20px 20px 0;
+      cursor: pointer;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #6c3df4;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Page layout (Grid) */
+    .layout { display: grid; grid-template-columns: 200px 1fr; }
+    .sidebar { display: flex; flex-direction: column; gap: 4px; padding: 12px; }
+    .sidebar a { padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #111; }
+    .sidebar a:hover, .sidebar .active { background-color: #eee; }
+    main { padding: 16px 20px; min-width: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .chips button { padding: 8px 14px; border: none; border-radius: 8px; background-color: #eee; cursor: pointer; }
+    .chips .active { background-color: #111; color: #fff; }
+
+    /* Video cards */
+    .videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 16px; }
+    .card { cursor: pointer; }
+    .card:hover .thumb { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+    .thumb {
+      height: 160px;
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 40px;
+    }
+    .t1 { background: linear-gradient(135deg, #ff7a59, #c2185b); }
+    .t2 { background: linear-gradient(135deg, #36d1dc, #3949ab); }
+    .t3 { background: linear-gradient(135deg, #56ab2f, #00695c); }
+    .t4 { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+    .time {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: rgba(0, 0, 0, 0.8);
+      font-size: 12px;
+    }
+    .info { display: flex; gap: 10px; margin-top: 10px; }
+    .info h3 { font-size: 15px; margin-bottom: 4px; }
+    .info p { font-size: 13px; color: #666; }
+    footer { text-align: center; padding: 20px; font-size: 13px; color: #666; }
+
+    /* Responsive (media queries) */
+    @media (max-width: 1200px) { .videos { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1024px) { .videos { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (max-width: 480px) {
+      .videos { grid-template-columns: 1fr; }
+      #topbar { flex-wrap: wrap; }
+      .search { order: 3; flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="topbar">
+    <div class="logo"><span>&#9654;</span> VidNest</div>
+    <form class="search">
+      <input type="search" placeholder="Search" aria-label="Search">
+      <button type="button">Search</button>
+    </form>
+    <div class="avatar">S</div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#" class="active">Home</a>
+      <a href="#">Shorts</a>
+      <a href="#">Subscriptions</a>
+      <a href="#">Library</a>
+      <a href="#">History</a>
+      <a href="#">Liked videos</a>
+    </nav>
+
+    <main>
+      <div class="chips">
+        <button type="button" class="active">All</button>
+        <button type="button">Coding</button>
+        <button type="button">Music</button>
+        <button type="button">Cooking</button>
+        <button type="button">Fitness</button>
+      </div>
+
+      <section class="videos">
+        <article class="card">
+          <div class="thumb t1">&#9654;<span class="time">2:15:40</span></div>
+          <div class="info">
+            <div class="avatar">C</div>
+            <div><h3>HTML Full Course for Beginners</h3><p>Code Class</p><p>1.2M views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t2">&#9654;<span class="time">12:08</span></div>
+          <div class="info">
+            <div class="avatar">W</div>
+            <div><h3>CSS Box Model Explained</h3><p>Web Basics</p><p>340K views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t3">&#9654;<span class="time">20:31</span></div>
+          <div class="info">
+            <div class="avatar">D</div>
+            <div><h3>Flexbox in 20 Minutes</h3><p>Design Desk</p><p>890K views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t4">&#9654;<span class="time">18:47</span></div>
+          <div class="info">
+            <div class="avatar">C</div>
+            <div><h3>CSS Grid Photo Gallery</h3><p>Code Class</p><p>210K views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t1">&#9654;<span class="time">1:00:00</span></div>
+          <div class="info">
+            <div class="avatar">C</div>
+            <div><h3>Relaxing Study Music</h3><p>Calm Room</p><p>4.5M views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t2">&#9654;<span class="time">8:22</span></div>
+          <div class="info">
+            <div class="avatar">H</div>
+            <div><h3>Easy Paneer Recipe</h3><p>Home Kitchen</p><p>98K views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t3">&#9654;<span class="time">15:10</span></div>
+          <div class="info">
+            <div class="avatar">F</div>
+            <div><h3>Morning Yoga Routine</h3><p>Fit Daily</p><p>560K views</p></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb t4">&#9654;<span class="time">10:55</span></div>
+          <div class="info">
+            <div class="avatar">W</div>
+            <div><h3>Responsive Design Tips</h3><p>Web Basics</p><p>125K views</p></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer>Student practice project. Not a real website.</footer>
+</body>
+</html>
